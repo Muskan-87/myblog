@@ -14,47 +14,62 @@ newPostBtn.addEventListener("click", () => {
 });
 
 savePost.addEventListener("click", () => {
-    const title = titleInput.value;
-    const content = contentInput.value;
+    const title = titleInput.value.trim();
+    const content = contentInput.value.trim();
     const imageFile = imageInput.files[0];
 
-    if (title === "" || content === "") {
+    if (!title || !content) {
         alert("Please fill all fields");
+        return;
+    }
+
+    // ❌ If image too large → ignore it
+    if (imageFile && imageFile.size > 200 * 1024) { // 200KB limit
+        alert("Image too large! Please select a smaller image.");
+        saveBlog(null);
         return;
     }
 
     if (imageFile) {
         const reader = new FileReader();
 
-        reader.onload = function(e) {
-            const blog = {
-                id: Date.now(),
-                title,
-                content,
-                image: e.target.result
-            };
-
-            blogs.push(blog);
-            localStorage.setItem("blogs", JSON.stringify(blogs));
-            clearForm();
-            displayBlogs();
+        reader.onload = function (e) {
+            saveBlog(e.target.result);
         };
 
         reader.readAsDataURL(imageFile);
     } else {
+        saveBlog(null);
+    }
+});
+
+function saveBlog(imageData) {
+    try {
         const blog = {
             id: Date.now(),
-            title,
-            content,
-            image: null
+            title: titleInput.value,
+            content: contentInput.value,
+            image: imageData
         };
 
         blogs.push(blog);
+
+        // ⚠️ Prevent storage overflow
+        if (JSON.stringify(blogs).length > 4000000) {
+            alert("Storage full! Old posts will be cleared.");
+            blogs = [];
+        }
+
         localStorage.setItem("blogs", JSON.stringify(blogs));
+
         clearForm();
         displayBlogs();
+    } catch (error) {
+        alert("Storage error! Clearing old data...");
+        localStorage.clear();
+        blogs = [];
     }
-});
+}
 
 function clearForm() {
     titleInput.value = "";

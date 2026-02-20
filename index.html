@@ -6,28 +6,24 @@
 </head>
 <body>
 
-    <header>
-        <h1>My Blog</h1>
-        <button id="newPostBtn">+ New Post</button>
-    </header>
+<header>
+    <h1>My Blog</h1>
+    <button id="newPostBtn">+ New Post</button>
+</header>
 
-    <div class="container">
+<div class="container">
 
-        <div class="form-container hidden" id="formContainer">
-            <input type="text" id="titleInput" placeholder="Enter blog title">
-
-            <!-- NEW IMAGE INPUT -->
-            <input type="file" id="imageInput" accept="image/*">
-
-            <textarea id="contentInput" placeholder="Write your blog content here..."></textarea>
-
-            <button id="savePost">Save Post</button>
-        </div>
-
-        <div id="blogList"></div>
-
+    <div class="form-container hidden" id="formContainer">
+        <input type="text" id="titleInput" placeholder="Enter blog title">
+        <input type="file" id="imageInput" accept="image/*">
+        <textarea id="contentInput" placeholder="Write your blog content here..."></textarea>
+        <button id="savePost">Save Post</button>
     </div>
 
-    <script src="script.js"></script>
+    <div id="blogList"></div>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
